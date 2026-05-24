@@ -1,0 +1,8 @@
+Repositorio del proyecto CORESA:
+
+https://github.com/hincapieyessica/CORESA
+
+Evidencia: GA7-220501096-AA3-EV01
+Proyecto: CORESA - Sistema POS de escritorio
+Módulo codificado: Login e ingreso al menú principal
+Tecnologías: Java, JavaFX, Spring Boot, FXML, CSS y Maven
