@@ -28,9 +28,9 @@ public class ViewManager {
 
     public void setPrimaryStage(Stage primaryStage) {
         this.primaryStage = primaryStage;
+        this.primaryStage.initStyle(javafx.stage.StageStyle.UNDECORATED);
         this.primaryStage.setTitle("CORESA - Sistema POS");
-        this.primaryStage.setMinWidth(900);
-        this.primaryStage.setMinHeight(600);
+        this.primaryStage.setResizable(false);
     }
 
     public void showLoginView() {

@@ -1,0 +1,13 @@
+# Archivos de configuración del IDE IntelliJ IDEA
+.idea/
+*.iml
+
+# Archivos generados por Maven
+target/
+
+# Logs
+*.log
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

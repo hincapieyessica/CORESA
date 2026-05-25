@@ -5,42 +5,80 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
 
+<!--
+  Vista del Login.
+  Utiliza un diseño centrado, limpio, con logo y colores corporativos.
+-->
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.coresa.controller.LoginController"
-            styleClass="app-root">
+            styleClass="app-root"
+            prefWidth="400" prefHeight="520">
+
+    <!-- Botón de Cerrar en la esquina superior -->
+    <top>
+        <HBox alignment="TOP_RIGHT">
+            <padding>
+                <Insets top="10" right="10"/>
+            </padding>
+            <Button text="✕" onAction="#handleClose" styleClass="close-button" focusTraversable="false"/>
+        </HBox>
+    </top>
 
     <center>
-        <VBox alignment="CENTER" spacing="18" styleClass="login-card">
+        <!-- Contenedor principal tipo tarjeta (card) -->
+        <VBox alignment="CENTER" spacing="12" styleClass="login-card" maxWidth="350">
             <padding>
-                <Insets top="40" right="45" bottom="40" left="45"/>
+                <Insets top="10" right="40" bottom="20" left="40"/>
             </padding>
 
-            <Label text="CORESA" styleClass="brand-title"/>
-            <Label text="Sistema POS de Escritorio" styleClass="brand-subtitle"/>
+            <!-- Logo -->
+            <ImageView fitWidth="150" preserveRatio="true">
+                <image>
+                    <Image url="@../img/logo.png" />
+                </image>
+            </ImageView>
 
+            <Label text="Iniciar sesión" styleClass="login-title"/>
+
+            <!-- Campo de Usuario -->
             <VBox spacing="8" styleClass="form-group">
                 <Label text="Usuario" styleClass="field-label"/>
-                <TextField fx:id="usernameField" promptText="Ejemplo: admin" styleClass="input-field"/>
+                <TextField fx:id="usernameField" promptText="Ej: cajero01" styleClass="input-field"/>
             </VBox>
 
+            <!-- Campo de Contraseña -->
             <VBox spacing="8" styleClass="form-group">
                 <Label text="Contraseña" styleClass="field-label"/>
-                <PasswordField fx:id="passwordField" promptText="Ejemplo: 1234" styleClass="input-field"/>
+                <PasswordField fx:id="passwordField" promptText="........" styleClass="input-field"/>
             </VBox>
 
+            <!-- Etiqueta para mensajes de error -->
             <Label fx:id="messageLabel" styleClass="error-label"/>
 
-            <HBox alignment="CENTER" spacing="12">
-                <Button text="Limpiar" onAction="#handleClear" styleClass="secondary-button"/>
-                <Button text="Ingresar" onAction="#handleLogin" styleClass="primary-button" defaultButton="true"/>
-            </HBox>
+            <!-- Botón de Ingresar -->
+            <Button text="Ingresar" onAction="#handleLogin" styleClass="primary-button" defaultButton="true" maxWidth="Infinity"/>
 
-            <Label text="Usuarios de prueba: admin / 1234  |  cajero / 1234" styleClass="help-text"/>
+            <!-- Roles informativos -->
+            <Label text="Acceso por rol: Cajero / Administrador" styleClass="help-text"/>
+
         </VBox>
     </center>
+
+    <!-- Pie de página -->
+    <bottom>
+        <VBox alignment="CENTER" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="20"/>
+            </padding>
+            <Label text="© CORESA - POS con facturación electrónica" styleClass="footer-text"/>
+        </VBox>
+    </bottom>
+
 </BorderPane>

@@ -1,16 +1,25 @@
 package com.coresa.repository;
 
 import com.coresa.model.Usuario;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
 /**
- * Contrato de acceso a datos para usuarios.
+ * Repositorio para la entidad Usuario.
  *
- * En una versión futura, esta interfaz puede implementarse usando MySQL,
- * JPA o cualquier otro mecanismo de persistencia.
+ * Proporciona los métodos para acceder a la base de datos MySQL
+ * mediante Spring Data JPA.
  */
-public interface UsuarioRepository {
+@Repository
+public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 
+    /**
+     * Busca un usuario por su nombre de usuario (username).
+     *
+     * @param username El nombre de usuario a buscar.
+     * @return Un Optional que contiene el usuario si se encuentra, o vacío si no.
+     */
     Optional<Usuario> findByUsername(String username);
 }
